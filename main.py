@@ -3,9 +3,13 @@ from service import Service
 from beta_functions import BetaFunction
 
 
-free_user = User(name="Иван", user_type="free")
-standard_user = User(name="Игорь", user_type="standard")
-premium_user = User(name="Федя", user_type="premium")
+USER_TYPE_FREE ="free"
+USER_TYPE_STANDARD ="standard"
+USER_TYPE_PREMIUM ="premium"
+
+free_user = User(name="Иван")
+standard_user = User(name="Игорь")
+premium_user = User(name="Федя")
 
 users = [free_user, standard_user, premium_user]
 
