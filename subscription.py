@@ -48,7 +48,8 @@ class Subscription:
             print(f"Такого - {user_type} - нет в сервисе")
             return clients_count
 
-        clients = self.__clients[service_name][user_type]
+        service = self.__clients[service_name]
+        clients = service[user_type]
         clients_count = len(clients)
 
         return clients_count

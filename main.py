@@ -20,7 +20,7 @@ for user in users:
 
 xbox_live.show_clients()
 
-premium_clients = xbox_live.check_permission()
+premium_clients = xbox_live.get_premium_client()
 
 new_functions = ["extra games", "early access"]
 
