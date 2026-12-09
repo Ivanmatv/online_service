@@ -1,34 +1,27 @@
-from user import User
 from service import Service
-from beta_functions import BetaFunction
+from users_data import xbox_live_subscribes, premium_users
 
-
-USER_TYPE_FREE ="free"
-USER_TYPE_STANDARD ="standard"
-USER_TYPE_PREMIUM ="premium"
-
-free_user = User(name="Иван")
-standard_user = User(name="Игорь")
-premium_user = User(name="Федя")
-
-users = [free_user, standard_user, premium_user]
 
 xbox_live = Service("Xbox Live")
+psn = Service("PSN")
 
-for user in users:
-    xbox_live.add_client(user)
 
-xbox_live.show_clients()
+def get_users_count(subscribes: list) -> int:
+    users_count = 0
 
-premium_clients = xbox_live.get_premium_client()
+    for groups_subscribes in subscribes:
+        for _ in groups_subscribes:
+            users_count += 1
 
-new_functions = ["extra games", "early access"]
+    return users_count
 
-new_beta_function = BetaFunction("Cloud stream")
+def show_users(subscribes: list, service: Service) -> None:
+    service_name = service.get_name()
+    users_count = get_users_count(subscribes)
 
-for function in new_functions:
-    new_beta_function.add_new_functions(function)
-
-new_beta_function.add_premium_client(premium_clients)
-new_beta_function.show_premium_clients()
-new_beta_function.show_functions()
+    print(f"Сервис '{service_name}' содержит количество клиентов {users_count}:")
+    for groups_subscribes in subscribes:
+        for subscribe in groups_subscribes:
+            user = subscribe.get_user()
+            user_name = user.get_name()
+            print(f" - {user_name}")
