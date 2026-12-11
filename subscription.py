@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Optional
 
-from online_service.service import Service
+from service import Service
 from user import User
 
 

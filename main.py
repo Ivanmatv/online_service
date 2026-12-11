@@ -1,3 +1,4 @@
+from beta_functions import BetaFunction
 from service import Service
 from users_data import xbox_live_subscribes, premium_users
 
@@ -25,3 +26,14 @@ def show_users(subscribes: list, service: Service) -> None:
             user = subscribe.get_user()
             user_name = user.get_name()
             print(f" - {user_name}")
+
+
+xbox_live_users_count = get_users_count(xbox_live_subscribes)
+print(xbox_live_users_count)
+
+show_users(xbox_live_subscribes, xbox_live)
+
+cloud_game = BetaFunction("Cloud Game")
+new_function = "Stream 120 Gz"
+cloud_game.add_new_functions(new_function)
+

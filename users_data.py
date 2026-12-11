@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from user import User
-from service import Service
+from main import xbox_live
 from free_subscription import FreeSubscription
 from premium_subscription import PremiumSubscription
 from standard_subscription import StandardSubscription
@@ -10,8 +10,6 @@ from standard_subscription import StandardSubscription
 ivan = User(name="Иван")
 igor = User(name="Игорь")
 fedya = User(name="Федя")
-
-xbox_live = Service("Xbox Live")
 
 ivan_end_date = datetime(2026, 12, 31)
 igor_end_date = datetime(2027, 12, 31)
